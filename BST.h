@@ -7,6 +7,7 @@
 #include "common.h"
 #include <iostream>
 #include <vector>
+#include <algorithm>
 
 
 
@@ -94,6 +95,14 @@ public:
     vector<Product> getSorted() const {
         vector<Product> out;
         collectRec(root, out);
+        return out;
+    }
+
+    // Helper for integration: products sorted by name (A -> Z)
+    vector<Product> getSortedByName() const {
+        vector<Product> out = getSorted();
+        sort(out.begin(), out.end(),
+             [](const Product& a, const Product& b) { return a.name < b.name; });
         return out;
     }
 };
