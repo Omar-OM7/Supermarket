@@ -38,58 +38,57 @@ public:
         return count;
     }
 
-    // Return the next customer to be served
-    Customer front() const {
+    // Return pointer to the next customer to be served (nullptr if empty)
+    Customer* front() {
         if (isEmpty()) {
             cout << "Customer line is empty." << endl;
-            return Customer{};
+            return nullptr;
         }
-        return list[queueFront];
+        return &list[queueFront];
     }
 
-    // Return the last customer
-    Customer back() const {
+    // Return pointer to the last customer in line (nullptr if empty)
+    Customer* back() {
         if (isEmpty()) {
             cout << "Customer line is empty." << endl;
-            return Customer{};
+            return nullptr;
         }
-        return list[queueRear];
+        return &list[queueRear];
     }
 
-    //customer joins the line
-    void enqueue(const Customer& customer) {
+    // Customer joins the line (returns true on success, false if full)
+    bool enqueue(const Customer& customer) {
         if (!isFull()) {
             queueRear = (queueRear + 1) % maxQueueSize;
             count++;
             list[queueRear] = customer;
             cout << customer.name << " joined the line. (Position #" << count << ")" << endl;
-        } else {
-            cout << "Customer line is full. Can't add " << customer.name << "." << endl;
+            return true;
         }
+        cout << "Customer line is full. Can't add " << customer.name << "." << endl;
+        return false;
     }
 
-    //remove the customer at the front only
-    void dequeue() {
+    // Remove the customer at the front only (returns true on success, false if empty)
+    bool dequeue() {
         if (!isEmpty()) {
             cout << "Now serving: " << list[queueFront].name
                     << " (ID: " << list[queueFront].id << ")" << endl;
             count--;
             cout << "Waiting Line: " << count << endl;
             queueFront = (queueFront + 1) % maxQueueSize;
-        } else {
-            cout << "Customer line is empty. No customer to serve." << endl;
-        }
-    }
-
-    // remove the front customer and return their data
-    bool serveCustomer(Customer& servedCustomer) {
-        if (!isEmpty()) {
-            servedCustomer = list[queueFront];
-            dequeue();
             return true;
         }
         cout << "Customer line is empty. No customer to serve." << endl;
         return false;
+    }
+
+    // Remove the front customer and return their data (returns false if empty)
+    bool serveCustomer(Customer& servedCustomer) {
+        if (!isEmpty()) {
+            servedCustomer = list[queueFront];
+        }
+        return dequeue();
     }
 
 
