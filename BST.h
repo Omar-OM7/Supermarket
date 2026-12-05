@@ -1,13 +1,13 @@
 #ifndef BST_H
 #define BST_H
 
-// Owner: Member #6
 // Part G: Sorted products - BST (insert, search, inorder)
 
 #include "common.h"
 #include <iostream>
 #include <vector>
 #include <algorithm>
+#include <cctype>
 
 
 
@@ -56,6 +56,13 @@ private:
         collectRec(node->right, out);
     }
 
+    // Returns a lowercase copy of a string (for case-insensitive name sorting)
+    static string toLower(string s) {
+        for (size_t i = 0; i < s.size(); i++)
+            s[i] = tolower((unsigned char)s[i]);
+        return s;
+    }
+
     void destroy(Node* node) {
         if (node == nullptr) return;
         destroy(node->left);
@@ -98,11 +105,11 @@ public:
         return out;
     }
 
-    // Helper for integration: products sorted by name (A -> Z)
+    // Helper for integration: products sorted by name (A -> Z, ignores capital/small letters)
     vector<Product> getSortedByName() const {
         vector<Product> out = getSorted();
         sort(out.begin(), out.end(),
-             [](const Product& a, const Product& b) { return a.name < b.name; });
+             [](const Product& a, const Product& b) { return BST::toLower(a.name) < BST::toLower(b.name); });
         return out;
     }
 };
