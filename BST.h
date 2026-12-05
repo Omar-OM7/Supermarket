@@ -1,6 +1,7 @@
 #ifndef BST_H
 #define BST_H
 
+// Owner: Basmla Talal Ahmed 
 // Part G: Sorted products - BST (insert, search, inorder)
 
 #include "common.h"
