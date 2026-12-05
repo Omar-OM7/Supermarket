@@ -35,6 +35,10 @@ public:
         count = 0;
     }
 
+    // Prevent shallow copying to avoid double-free memory crashes
+    RestockQueue(const RestockQueue&) = delete;
+    RestockQueue& operator=(const RestockQueue&) = delete;
+
     // Checks if the restock queue is empty
     bool isEmpty() const {
         return front == nullptr;
