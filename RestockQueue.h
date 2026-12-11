@@ -1,121 +1,108 @@
 #ifndef RESTOCKQUEUE_H
 #define RESTOCKQUEUE_H
 
-// Owner: Mohab Mahmoud Elshazly
+// Owner: Mohab Mahmoud Mohamed Ahmed
 // Part I: Restocking System - Queue
 
 #include "common.h"
 
-// Node structure holding a Product item from common.h
 struct RestockNode {
-    Product data;
-    RestockNode* next;
-
-    RestockNode(Product p) : data(p), next(nullptr) {}
+    Product info;
+    RestockNode* link;
 };
 
 class RestockQueue {
 private:
-    RestockNode* front; // Points to the oldest restock request (next to be processed)
-    RestockNode* rear;  // Points to the most recently added restock request
-    int count;          // Current number of pending restock requests
+    RestockNode* queueFront;
+    RestockNode* queueRear;
+    int count;
 
 public:
-    // Constructor: initializes an empty queue
-    RestockQueue() : front(nullptr), rear(nullptr), count(0) {}
-
-    // Destructor: deallocates all remaining nodes to prevent memory leaks
-    ~RestockQueue() {
-        while (!isEmpty()) {
-            RestockNode* temp = front;
-            front = front->next;
-            delete temp;
-        }
-        rear = nullptr;
+    RestockQueue() {
+        queueFront = NULL;
+        queueRear = NULL;
         count = 0;
     }
 
-    // Prevent shallow copying to avoid double-free memory crashes
+    ~RestockQueue() {
+        RestockNode* temp;
+        while (queueFront != NULL) {
+            temp = queueFront;
+            queueFront = queueFront->link;
+            delete temp;
+        }
+        queueRear = NULL;
+        count = 0;
+    }
+
     RestockQueue(const RestockQueue&) = delete;
     RestockQueue& operator=(const RestockQueue&) = delete;
 
-    // Checks if the restock queue is empty
-    bool isEmpty() const {
-        return front == nullptr;
+    bool isEmptyQueue() const {
+        return (queueFront == NULL);
     }
 
-    // Returns the number of products waiting in the queue
-    int size() const {
-        return count;
-    }
+    void addQueue(const Product& newProduct) {
+        RestockNode* newNode = new RestockNode;
+        newNode->info = newProduct;
+        newNode->link = NULL;
 
-    // 1. Enqueue product for restock (accepts a Product struct)
-    void enqueueProduct(Product p) {
-        RestockNode* newNode = new RestockNode(p);
-
-        if (isEmpty()) {
-            front = rear = newNode;
+        if (queueFront == NULL) {
+            queueFront = newNode;
+            queueRear = newNode;
         } else {
-            rear->next = newNode;
-            rear = newNode;
+            queueRear->link = newNode;
+            queueRear = queueRear->link;
         }
         count++;
-        cout << "[Enqueued] Product '" << p.name << "' (ID: " << p.id 
-             << ", Restock Qty: " << p.quantity << ") added to restock queue.\n";
+        cout << "Added to restock queue: " << newProduct.name
+             << " (ID: " << newProduct.id << ", Qty: " << newProduct.quantity << ")\n";
     }
 
-    // Overloaded Enqueue: accepts individual product fields
-    void enqueueProduct(int id, string name, int qtyNeeded, double price = 0.0) {
-        Product p = {id, name, price, qtyNeeded};
-        enqueueProduct(p);
-    }
-
-    // 2. Dequeue after restock (removes and returns the oldest product request)
-    Product dequeueAfterRestock() {
-        if (isEmpty()) {
-            cout << "[Warning] Restock queue is empty. Nothing to dequeue.\n";
-            return {-1, "", 0.0, 0}; // Sentinel Product indicating an empty queue
+    Product deleteQueue() {
+        if (isEmptyQueue()) {
+            cout << "Cannot remove from an empty restock queue.\n";
+            return {-1, "", 0.0, 0};
         }
 
-        RestockNode* temp = front;
-        Product restockedProduct = temp->data;
+        RestockNode* temp = queueFront;
+        Product restockedProduct = temp->info;
 
-        front = front->next;
-        if (front == nullptr) {
-            rear = nullptr;
-        }
-
+        queueFront = queueFront->link;
         delete temp;
         count--;
-        cout << "[Dequeued] Product '" << restockedProduct.name << "' (ID: " << restockedProduct.id 
-             << ") restocked with Qty: " << restockedProduct.quantity << ".\n";
+
+        if (queueFront == NULL) {
+            queueRear = NULL;
+        }
+
+        cout << "Restocked and removed: " << restockedProduct.name
+             << " (ID: " << restockedProduct.id << ")\n";
         return restockedProduct;
     }
 
-    // 3. Check queue status (displays queue state and all waiting products)
     void checkQueueStatus() const {
-        cout << "\n=== Restocking Queue Status ===\n";
-        if (isEmpty()) {
-            cout << "Status: EMPTY (0 products waiting for restock).\n";
-            cout << "===============================\n";
+        cout << "\n=== Restock Queue Status ===\n";
+        if (isEmptyQueue()) {
+            cout << "Queue is empty (0 products waiting).\n";
+            cout << "============================\n";
             return;
         }
 
-        cout << "Status: ACTIVE (" << count << " product(s) waiting)\n";
-        cout << "Next in line -> ID: " << front->data.id 
-             << " | Name: " << front->data.name 
-             << " | Qty Needed: " << front->data.quantity << "\n";
+        cout << "Pending products: " << count << "\n";
+        cout << "Next in line: " << queueFront->info.name
+             << " (ID: " << queueFront->info.id << ")\n";
 
-        cout << "\nFull Waiting List:\n";
-        RestockNode* current = front;
-        int position = 1;
-        while (current != nullptr) {
-            cout << position++ << ". [ID: " << current->data.id << "] "
-                 << current->data.name << " | Price: $" << current->data.price
-                 << " | Needed Qty: " << current->data.quantity << "\n";
-            current = current->next;
+        RestockNode* current = queueFront;
+        int i = 1;
+        while (current != NULL) {
+            cout << i << ". [ID: " << current->info.id << "] "
+                 << current->info.name << " | Price: $" << current->info.price
+                 << " | Needed Qty: " << current->info.quantity << "\n";
+            current = current->link;
+            i++;
         }
-        cout << "===============================\n";
+        cout << "============================\n";
     }
 };
 
