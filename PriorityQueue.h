@@ -5,133 +5,140 @@
 // Part C: Express & VIP lane - Priority Queue / Heap
 
 #include "common.h"
-#include <vector>
-#include <utility>
 
 using namespace std;
 
 class PriorityQueue
 {
 private:
-    vector<Customer> heap;
+    Customer *list;
+    int length;
+    int maxSize;
 
-    bool hasHigherPriority(const Customer &a, const Customer &b) const
+    bool isHigher(Customer a, Customer b)
     {
         if (a.priority != b.priority)
-        {
             return a.priority > b.priority;
-        }
         return a.timestamp < b.timestamp;
     }
 
-    void heapifyUp(int index)
+    void moveUp(int i)
     {
-        while (index > 0)
+
+        while (i > 0 && isHigher(list[i], list[(i - 1) / 2]))
         {
-            int parent = (index - 1) / 2;
-            if (hasHigherPriority(heap[index], heap[parent]))
-            {
-                swap(heap[index], heap[parent]);
-                index = parent;
-            }
-            else
-            {
-                break;
-            }
+            int parent = (i - 1) / 2;
+            Customer temp = list[i];
+            list[i] = list[parent];
+            list[parent] = temp;
+            i = parent;
         }
     }
 
-    void heapifyDown(int index)
+    void moveDown(int i)
     {
-        int n = (int)heap.size();
         while (true)
         {
-            int left = 2 * index + 1;
-            int right = 2 * index + 2;
-            int best = index;
+            int left = 2 * i + 1;
+            int right = 2 * i + 2;
+            int best = i;
 
-            if (left < n && hasHigherPriority(heap[left], heap[best]))
-            {
+            if (left < length && isHigher(list[left], list[best]))
                 best = left;
-            }
-            if (right < n && hasHigherPriority(heap[right], heap[best]))
-            {
+            if (right < length && isHigher(list[right], list[best]))
                 best = right;
-            }
 
-            if (best != index)
-            {
-                swap(heap[index], heap[best]);
-                index = best;
-            }
-            else
-            {
+            if (best == i)
                 break;
-            }
+
+            Customer temp = list[i];
+            list[i] = list[best];
+            list[best] = temp;
+            i = best;
         }
     }
 
 public:
-    void insertCustomer(Customer customer)
+    PriorityQueue(int size = 100)
     {
-        heap.push_back(customer);
-        heapifyUp((int)heap.size() - 1);
+        length = 0;
+        maxSize = size;
+        list = new Customer[maxSize];
+    }
+
+    bool isEmpty()
+    {
+        return length == 0;
+    }
+
+    bool isFull()
+    {
+        return length == maxSize;
+    }
+
+    void insertCustomer(Customer c)
+    {
+        if (isFull())
+        {
+            cout << "Queue is full" << endl;
+            return;
+        }
+        list[length] = c;
+        int i = length;
+        length++;
+        moveUp(i);
+    }
+
+    Customer peek()
+    {
+        if (isEmpty())
+        {
+            cout << "Queue is empty" << endl;
+            Customer empty = {-1, "", -1, -1};
+            return empty;
+        }
+        return list[0];
     }
 
     Customer extractTop()
     {
-        if (heap.empty())
+        if (isEmpty())
         {
-            return Customer{-1, "", -1, -1};
+            cout << "Queue is empty" << endl;
+            Customer empty = {-1, "", -1, -1};
+            return empty;
         }
 
-        Customer top = heap[0];
-        heap[0] = heap.back();
-        heap.pop_back();
-
-        if (!heap.empty())
-        {
-            heapifyDown(0);
-        }
-
+        Customer top = list[0];
+        list[0] = list[length - 1];
+        length--;
+        moveDown(0);
         return top;
-    }
-
-    bool isEmpty() const
-    {
-        return heap.empty();
-    }
-
-    Customer peek() const
-    {
-        if (heap.empty())
-        {
-            return Customer{-1, "", -1, -1};
-        }
-        return heap[0];
     }
 
     bool updatePriority(int customerId, int newPriority)
     {
-        for (int i = 0; i < (int)heap.size(); i++)
+        for (int i = 0; i < length; i++)
         {
-            if (heap[i].id == customerId)
+            if (list[i].id == customerId)
             {
-                int oldPriority = heap[i].priority;
-                heap[i].priority = newPriority;
+                int oldPriority = list[i].priority;
+                list[i].priority = newPriority;
 
                 if (newPriority > oldPriority)
-                {
-                    heapifyUp(i);
-                }
-                else if (newPriority < oldPriority)
-                {
-                    heapifyDown(i);
-                }
+                    moveUp(i);
+                else
+                    moveDown(i);
                 return true;
             }
         }
+        cout << "Customer not found" << endl;
         return false;
+    }
+
+    ~PriorityQueue()
+    {
+        delete[] list;
     }
 };
 
