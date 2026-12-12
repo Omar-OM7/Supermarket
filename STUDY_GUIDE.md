@@ -57,6 +57,8 @@ Operation{ type, customerId, product, qty }
 - `insert` calls `search` first: update if found, otherwise probe for a free slot.
 - `update` changes price/quantity; `getAt`/`capacity` let the controller list and rebuild the BST.
 
+**Why 100?** It keeps the table simple: fixed size, no resizing, no rehashing, no dynamic allocation. It is far larger than the demo catalog (5 products), so the load factor stays low and linear probing stays fast. `id % 100` is also short and easy to explain. The trade-off is a hard cap of 100 products; a real system would grow the table (usually to a prime size) when it gets full.
+
 **Why tombstone?** If `remove` set the slot to Empty, searches for later items in the same probe cluster would stop too early.
 
 **Why search before insert?** Otherwise a new copy can be placed in an earlier tombstone while the old copy still exists later. Deleting one leaves the stale duplicate visible.
