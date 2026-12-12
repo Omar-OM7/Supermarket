@@ -47,6 +47,7 @@ private:
     // Customer operations
     void addNormalCustomer();
     void addExpressCustomer();
+    void joinExpressLane(const string& name, int priority);
     void serveNextCustomer();
 
     // Cart operations
