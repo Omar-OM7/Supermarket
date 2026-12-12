@@ -8,14 +8,13 @@
 
 class CustomerQueue {
 private:
-    static const int maxQueueSize = 20; //maximum number of customers allowed in one cashier line
+    static const int maxQueueSize = 20;
     int count;
     int queueFront;
     int queueRear;
     Customer list[maxQueueSize];
 
 public:
-    // Constructor
     CustomerQueue() {
         queueFront = 0;
         queueRear = maxQueueSize - 1;
@@ -23,40 +22,40 @@ public:
     }
 
 
-    // Check if cashier is empty
+
     bool isEmpty() const {
         return (count == 0);
     }
 
-    // Check if the customer line has reached maximum capacity
+
     bool isFull() const {
         return (count == maxQueueSize);
     }
 
-    // Return the number of customers currently waiting in line
-    int size() const {
+
+    int queue_Size() const {
         return count;
     }
 
-    // Return pointer to the next customer to be served (nullptr if empty)
-    Customer* front() {
+
+    Customer front() const {
         if (isEmpty()) {
             cout << "Customer line is empty." << endl;
-            return nullptr;
+            return Customer{-1, "N/A", -1, -1};
         }
-        return &list[queueFront];
+        return list[queueFront];
     }
 
-    // Return pointer to the last customer in line (nullptr if empty)
-    Customer* back() {
+
+    Customer back() const {
         if (isEmpty()) {
             cout << "Customer line is empty." << endl;
-            return nullptr;
+            return Customer{-1, "N/A", -1, -1};
         }
-        return &list[queueRear];
+        return list[queueRear];
     }
 
-    // Customer joins the line (returns true on success, false if full)
+
     bool enqueue(const Customer& customer) {
         if (!isFull()) {
             queueRear = (queueRear + 1) % maxQueueSize;
@@ -69,7 +68,7 @@ public:
         return false;
     }
 
-    // Remove the customer at the front only (returns true on success, false if empty)
+
     bool dequeue() {
         if (!isEmpty()) {
             cout << "Now serving: " << list[queueFront].name
@@ -83,8 +82,8 @@ public:
         return false;
     }
 
-    // Remove the front customer and return their data (returns false if empty)
-    bool serveCustomer(Customer& servedCustomer) {
+
+    bool dequeue_And_Return_Dequeued_Customer(Customer& servedCustomer) {
         if (!isEmpty()) {
             servedCustomer = list[queueFront];
         }
@@ -92,8 +91,8 @@ public:
     }
 
 
-    // Look up a customer by ID and return their position
-    int getPosition(int customerId) const {
+
+    int get_Position_Of_Any_Customer(int customerId) const {
         int n = queueFront;
         for (int i = 0; i < count; i++) {
             if (list[n].id == customerId) {
@@ -105,8 +104,8 @@ public:
     }
 
 
-    // Display all customers currently waiting in the line
-    void display() const {
+
+    void display_All_Customers() const {
         if (isEmpty()) {
             cout << "Customer line is empty." << endl;
             return;
