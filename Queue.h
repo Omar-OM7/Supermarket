@@ -84,9 +84,13 @@ public:
 
 
     bool dequeue_And_Return_Dequeued_Customer(Customer& servedCustomer) {
-        if (!isEmpty()) {
-            servedCustomer = list[queueFront];
+        if (isEmpty()) {
+            cout << "Customer line is empty. No customer to serve." << endl;
+            servedCustomer = {-1, "N/A", -1, -1};
+            return false;
         }
+
+        servedCustomer = list[queueFront];
         return dequeue();
     }
 
