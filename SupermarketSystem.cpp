@@ -897,6 +897,8 @@ void SupermarketSystem::loadSampleData() {
     products.insert({555, "Chocolate", 3.99, 25});
     rebuildBST();
 
+    showAllProducts();
+
     if (!normalLine.isFull())
         normalLine.enqueue({nextCustomerId++, "Alice", 0, arrivalCounter++});
     if (!normalLine.isFull())
