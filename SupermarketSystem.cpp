@@ -16,6 +16,9 @@ int SupermarketSystem::readInt(const string& prompt) {
 
     cout << prompt;
     while (!(cin >> value)) {
+        if (cin.eof())
+            return 0;
+
         cin.clear();
         cin.ignore(10000, '\n');
         cout << "Invalid number, try again: ";
@@ -30,6 +33,9 @@ double SupermarketSystem::readDouble(const string& prompt) {
 
     cout << prompt;
     while (!(cin >> value)) {
+        if (cin.eof())
+            return 0;
+
         cin.clear();
         cin.ignore(10000, '\n');
         cout << "Invalid number, try again: ";
@@ -87,7 +93,7 @@ void SupermarketSystem::run() {
         case 0: cout << "Goodbye!\n"; break;
         default: cout << "Invalid choice.\n";
         }
-    } while (choice != 0);
+    } while (choice != 0 && !cin.eof());
 }
 
 // ==================== A) Products: hash table ====================
@@ -134,7 +140,7 @@ void SupermarketSystem::productMenu() {
         default:
             cout << "Invalid choice.\n";
         }
-    } while (choice != 0);
+    } while (choice != 0 && !cin.eof());
 }
 
 void SupermarketSystem::addProduct() {
@@ -292,7 +298,7 @@ void SupermarketSystem::customerLineMenu() {
         default:
             cout << "Invalid choice.\n";
         }
-    } while (choice != 0);
+    } while (choice != 0 && !cin.eof());
 }
 
 void SupermarketSystem::addNormalCustomer() {
@@ -368,7 +374,7 @@ void SupermarketSystem::expressMenu() {
         default:
             cout << "Invalid choice.\n";
         }
-    } while (choice != 0);
+    } while (choice != 0 && !cin.eof());
 }
 
 void SupermarketSystem::addExpressCustomer() {
@@ -391,9 +397,19 @@ void SupermarketSystem::addExpressCustomer() {
         return;
     }
 
+    joinExpressLane(name, priority);
+}
+
+void SupermarketSystem::joinExpressLane(const string& name, int priority) {
+    if (expressLine.isFull()) {
+        cout << "Express lane is full.\n";
+        return;
+    }
+
     Customer customer{nextCustomerId++, name, priority, arrivalCounter++};
     expressLine.insertCustomer(customer);
-    cout << "Customer added to express lane.\n";
+    cout << customer.name << " joined the express lane. (Priority "
+         << customer.priority << ")\n";
 }
 
 void SupermarketSystem::serveNextCustomer() {
@@ -466,7 +482,7 @@ void SupermarketSystem::cartMenu() {
         default:
             cout << "Invalid choice.\n";
         }
-    } while (choice != 0);
+    } while (choice != 0 && !cin.eof());
 }
 
 void SupermarketSystem::startNewCart() {
@@ -788,7 +804,7 @@ void SupermarketSystem::sortedMenu() {
         default:
             cout << "Invalid choice.\n";
         }
-    } while (choice != 0);
+    } while (choice != 0 && !cin.eof());
 }
 
 // ==================== I) Restocking: queue ====================
@@ -820,7 +836,7 @@ void SupermarketSystem::restockMenu() {
         default:
             cout << "Invalid choice.\n";
         }
-    } while (choice != 0);
+    } while (choice != 0 && !cin.eof());
 }
 
 void SupermarketSystem::addRestockItem() {
@@ -885,10 +901,9 @@ void SupermarketSystem::loadSampleData() {
         normalLine.enqueue({nextCustomerId++, "Alice", 0, arrivalCounter++});
     if (!normalLine.isFull())
         normalLine.enqueue({nextCustomerId++, "Bob", 0, arrivalCounter++});
-    if (!expressLine.isFull())
-        expressLine.insertCustomer({nextCustomerId++, "VIP Carol", 10, arrivalCounter++});
-    if (!expressLine.isFull())
-        expressLine.insertCustomer({nextCustomerId++, "Express Dan", 5, arrivalCounter++});
 
-    cout << "Sample data loaded: 5 products and 4 customers.\n";
+    joinExpressLane("VIP Carol", 10);
+    joinExpressLane("Express Dan", 5);
+
+    cout << "Sample data loaded: 5 products, 2 regular customers, 2 express customers.\n";
 }
