@@ -115,7 +115,7 @@ Operation{ type, customerId, product, qty }
 | 6 Restock | RestockQueue | add, process, status |
 | 7 Serve next | PQ then Queue | express first, then normal |
 | 8 Daily sales | controller | total from checkouts |
-| 9 Sample data | all | 5 products + 4 customers |
+| 9 Sample data | all | 5 products + 8 customers |
 
 ## Key flows
 
@@ -172,11 +172,11 @@ The stack is cleared when a new cart starts and after checkout.
 
 ## Demo script (2 minutes)
 
-1. `9` load sample data — shows products and all four customers.
+1. `9` load sample data — shows products and all eight customers.
 2. `1 → 2` search `101`; `1 → 3` update `101` price `2.99`, stock `25`.
 3. `5 → 1` show products sorted by ID.
-4. `2 → 5` show the normal line; `2 → 2` serve Alice.
-5. `3 → 2` peek VIP Carol; `3 → 3` serve her.
+4. `2 → 5` show the normal line; `2 → 2` serve Mariam.
+5. `3 → 2` peek VIP Omar; `3 → 3` serve him.
 6. `4 → 1` start cart for customer `1`; add `101` ×2 and `205` ×1; view; undo; checkout.
 7. `6 → 1` restock `101` with `10`; `6 → 2` process it.
 8. `8` show daily sales.

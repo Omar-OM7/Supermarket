@@ -909,9 +909,11 @@ void SupermarketSystem::loadSampleData() {
         normalLine.enqueue({nextCustomerId++, "Basmla", 0, arrivalCounter++});
     if (!normalLine.isFull())
         normalLine.enqueue({nextCustomerId++, "Salma", 0, arrivalCounter++});
+    if (!normalLine.isFull())
+        normalLine.enqueue({nextCustomerId++, "Rawan", 0, arrivalCounter++});
 
     joinExpressLane("VIP Omar", 10);
     joinExpressLane("Express Yousef", 5);
 
-    cout << "Sample data loaded: 5 products, 5 regular customers, 2 express customers.\n";
+    cout << "Sample data loaded: 5 products, 6 regular customers, 2 express customers.\n";
 }
