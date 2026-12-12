@@ -11,17 +11,18 @@ int HashTable::hashFunction(int id) {
 }
 
 void HashTable::insert(Product p) {
+    Product* existing = search(p.id);
+    if (existing != nullptr) {
+        *existing = p;
+        return;
+    }
+
     int index = hashFunction(p.id);
 
     for (int i = 0; i < SIZE; i++) {
         int pos = (index + i) % SIZE;
 
-        if (status[pos] == 1 && table[pos].id == p.id) {
-            table[pos] = p;
-            return;
-        }
-
-        if (status[pos] == 0 || status[pos] == 2) {
+        if (status[pos] != 1) {
             table[pos] = p;
             status[pos] = 1;
             return;
