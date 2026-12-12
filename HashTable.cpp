@@ -30,6 +30,23 @@ void HashTable::insert(Product p) {
     }
 }
 
+bool HashTable::update(int id, double newPrice, int newQuantity) {
+    Product* product = search(id);
+    if (product == nullptr)
+        return false;
+
+    product->price = newPrice;
+    product->quantity = newQuantity;
+    return true;
+}
+
+const Product* HashTable::getAt(int index) const {
+    if (index < 0 || index >= SIZE || status[index] != 1)
+        return nullptr;
+
+    return &table[index];
+}
+
 Product* HashTable::search(int id) {
     int index = hashFunction(id);
 

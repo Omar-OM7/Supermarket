@@ -16,8 +16,11 @@ public:
     HashTable();
 
     void insert(Product p);
+    bool update(int id, double newPrice, int newQuantity);
     Product* search(int id);
     void remove(int id);
+    const Product* getAt(int index) const;
+    int capacity() const { return SIZE; }
 };
 
 #endif
