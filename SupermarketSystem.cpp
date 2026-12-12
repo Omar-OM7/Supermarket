@@ -900,12 +900,18 @@ void SupermarketSystem::loadSampleData() {
     showAllProducts();
 
     if (!normalLine.isFull())
-        normalLine.enqueue({nextCustomerId++, "Alice", 0, arrivalCounter++});
+        normalLine.enqueue({nextCustomerId++, "Mariam", 0, arrivalCounter++});
     if (!normalLine.isFull())
-        normalLine.enqueue({nextCustomerId++, "Bob", 0, arrivalCounter++});
+        normalLine.enqueue({nextCustomerId++, "Mohab", 0, arrivalCounter++});
+    if (!normalLine.isFull())
+        normalLine.enqueue({nextCustomerId++, "Malak", 0, arrivalCounter++});
+    if (!normalLine.isFull())
+        normalLine.enqueue({nextCustomerId++, "Basmla", 0, arrivalCounter++});
+    if (!normalLine.isFull())
+        normalLine.enqueue({nextCustomerId++, "Salma", 0, arrivalCounter++});
 
-    joinExpressLane("VIP Carol", 10);
-    joinExpressLane("Express Dan", 5);
+    joinExpressLane("VIP Omar", 10);
+    joinExpressLane("Express Yousef", 5);
 
-    cout << "Sample data loaded: 5 products, 2 regular customers, 2 express customers.\n";
+    cout << "Sample data loaded: 5 products, 5 regular customers, 2 express customers.\n";
 }
