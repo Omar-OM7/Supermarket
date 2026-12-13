@@ -1,9 +1,6 @@
 #ifndef QUEUE_H
 #define QUEUE_H
 
-// Owner: Malak Ahmed Mohamed
-// Part B: Customer service line
-
 #include "common.h"
 
 class CustomerQueue {
@@ -21,22 +18,17 @@ public:
         count = 0;
     }
 
-
-
     bool isEmpty() const {
         return (count == 0);
     }
-
 
     bool isFull() const {
         return (count == maxQueueSize);
     }
 
-
     int queue_Size() const {
         return count;
     }
-
 
     Customer front() const {
         if (isEmpty()) {
@@ -46,7 +38,6 @@ public:
         return list[queueFront];
     }
 
-
     Customer back() const {
         if (isEmpty()) {
             cout << "Customer line is empty." << endl;
@@ -54,7 +45,6 @@ public:
         }
         return list[queueRear];
     }
-
 
     bool enqueue(const Customer& customer) {
         if (!isFull()) {
@@ -67,7 +57,6 @@ public:
         cout << "Customer line is full. Can't add " << customer.name << "." << endl;
         return false;
     }
-
 
     bool dequeue() {
         if (!isEmpty()) {
@@ -82,7 +71,6 @@ public:
         return false;
     }
 
-
     bool dequeue_And_Return_Dequeued_Customer(Customer& servedCustomer) {
         if (isEmpty()) {
             cout << "Customer line is empty. No customer to serve." << endl;
@@ -94,8 +82,6 @@ public:
         return dequeue();
     }
 
-
-
     int get_Position_Of_Any_Customer(int customerId) const {
         int n = queueFront;
         for (int i = 0; i < count; i++) {
@@ -106,8 +92,6 @@ public:
         }
         return -1;
     }
-
-
 
     void display_All_Customers() const {
         if (isEmpty()) {

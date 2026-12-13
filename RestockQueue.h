@@ -1,9 +1,6 @@
 #ifndef RESTOCKQUEUE_H
 #define RESTOCKQUEUE_H
 
-// Owner: Mohab Mahmoud Mohamed Ahmed
-// Part I: Restocking System - Queue
-
 #include "common.h"
 
 struct RestockNode {

@@ -1,9 +1,6 @@
 #ifndef SUPERMARKETSYSTEM_H
 #define SUPERMARKETSYSTEM_H
 
-// Owner: Leader (#8)
-// Controller: connects all modules together
-
 #include "common.h"
 #include "HashTable.h"
 #include "Queue.h"
@@ -28,7 +25,6 @@ private:
     int    cartOwnerId;
     double dailySales;
 
-    // Submenus
     void productMenu();
     void customerLineMenu();
     void expressMenu();
@@ -36,7 +32,6 @@ private:
     void sortedMenu();
     void restockMenu();
 
-    // Product operations
     void addProduct();
     void updateProduct();
     void deleteProduct();
@@ -44,13 +39,11 @@ private:
     void rebuildBST();
     void printProduct(const Product& product) const;
 
-    // Customer operations
     void addNormalCustomer();
     void addExpressCustomer();
     void joinExpressLane(const string& name, int priority);
     void serveNextCustomer();
 
-    // Cart operations
     void startNewCart();
     void addToCart();
     void removeFromCart();
@@ -60,11 +53,9 @@ private:
     void undoLastAction();
     void checkoutCart();
 
-    // Restock operations
     void addRestockItem();
     void processRestock();
 
-    // Input helpers
     int    readInt(const string& prompt);
     double readDouble(const string& prompt);
     string readLine(const string& prompt);

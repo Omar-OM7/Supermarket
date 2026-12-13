@@ -1,8 +1,5 @@
-// Owner: Leader (#8)
 #include "SupermarketSystem.h"
 #include <iomanip>
-
-// ==================== Setup and input helpers ====================
 
 SupermarketSystem::SupermarketSystem() {
     nextCustomerId = 1;
@@ -54,8 +51,6 @@ string SupermarketSystem::readLine(const string& prompt) {
     return text;
 }
 
-// ==================== Main menu ====================
-
 void SupermarketSystem::run() {
     int choice;
 
@@ -95,8 +90,6 @@ void SupermarketSystem::run() {
         }
     } while (choice != 0 && !cin.eof());
 }
-
-// ==================== A) Products: hash table ====================
 
 void SupermarketSystem::productMenu() {
     int choice;
@@ -249,8 +242,6 @@ void SupermarketSystem::printProduct(const Product& product) const {
          << " | Stock: " << product.quantity << "\n";
 }
 
-// ==================== B) Customer service line: queue ====================
-
 void SupermarketSystem::customerLineMenu() {
     int choice;
 
@@ -317,8 +308,6 @@ void SupermarketSystem::addNormalCustomer() {
     Customer customer{nextCustomerId++, name, 0, arrivalCounter++};
     normalLine.enqueue(customer);
 }
-
-// ==================== C) Express / VIP lane: priority queue ====================
 
 void SupermarketSystem::expressMenu() {
     int choice;
@@ -425,8 +414,6 @@ void SupermarketSystem::serveNextCustomer() {
         cout << "No customers are waiting.\n";
     }
 }
-
-// ==================== E) Shopping cart: linked list ====================
 
 void SupermarketSystem::cartMenu() {
     int choice;
@@ -714,7 +701,6 @@ void SupermarketSystem::checkoutCart() {
 
     double total = 0.0;
 
-    // First pass: validate stock and calculate the total.
     for (int i = 0; i < cart.size(); i++) {
         Product line;
         cart.getItemAt(i, line);
@@ -736,7 +722,6 @@ void SupermarketSystem::checkoutCart() {
         total += product->price * line.quantity;
     }
 
-    // Second pass: reduce the stock.
     for (int i = 0; i < cart.size(); i++) {
         Product line;
         cart.getItemAt(i, line);
@@ -772,8 +757,6 @@ void SupermarketSystem::checkoutCart() {
     cout << "Checkout complete. Thank you!\n";
 }
 
-// ==================== G) Sorted products: BST ====================
-
 void SupermarketSystem::sortedMenu() {
     int choice;
 
@@ -806,8 +789,6 @@ void SupermarketSystem::sortedMenu() {
         }
     } while (choice != 0 && !cin.eof());
 }
-
-// ==================== I) Restocking: queue ====================
 
 void SupermarketSystem::restockMenu() {
     int choice;
@@ -881,8 +862,6 @@ void SupermarketSystem::processRestock() {
 
     rebuildBST();
 }
-
-// ==================== Sample data ====================
 
 void SupermarketSystem::loadSampleData() {
     if (products.search(101) != nullptr) {

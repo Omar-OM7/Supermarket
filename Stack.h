@@ -1,9 +1,6 @@
 #ifndef STACK_H
 #define STACK_H
 
-// Owner: Member Rawan
-// Part D: Undo operations - Stack (push, pop, peek)
-
 #include "common.h"
 
 class Stack {
