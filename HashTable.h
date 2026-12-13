@@ -8,7 +8,7 @@ class HashTable {
 private:
     static const int SIZE = 100;
     Product table[SIZE];
-    int status[SIZE]; // 0 = Empty, 1 = Full, 2 = Deleted
+    int status[SIZE];
 
     int hashFunction(int id);
 
