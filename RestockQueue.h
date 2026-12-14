@@ -47,7 +47,8 @@ public:
         if (queueFront == NULL) {
             queueFront = newNode;
             queueRear = newNode;
-        } else {
+        }
+        else {
             queueRear->link = newNode;
             queueRear = queueRear->link;
         }
